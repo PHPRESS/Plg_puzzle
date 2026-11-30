@@ -22,8 +22,8 @@
 .pz-tile:active { transform: scale(.96); }
 .pz-tile.is-correct { background: var(--c-primary-soft); color: var(--c-primary-dark); }
 .pz-tile.is-empty { background: transparent; cursor: default; }
-.pz-board.is-solved .pz-tile:not(.is-empty) { background: #dcfce7; color: #166534; }
+.pz-board.is-solved .pz-tile:not(.is-empty) { background: var(--c-success-soft); color: var(--c-success); }
 
-.pz-message { margin: 1rem auto 0; max-width: 420px; padding: .8rem 1rem; text-align: center; font-weight: 700; color: #166534; background: #dcfce7; border-radius: var(--radius-sm); }
+.pz-message { margin: 1rem auto 0; max-width: 420px; padding: .8rem 1rem; text-align: center; font-weight: 700; color: var(--c-success); background: var(--c-success-soft); border-radius: var(--radius-sm); }
 .pz-message[hidden] { display: none; }
 .pz-message p { margin: 0 0 .6rem; }
