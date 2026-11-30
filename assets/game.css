@@ -14,11 +14,11 @@
 .pz-tile {
   display: flex; align-items: center; justify-content: center;
   border: 0; border-radius: var(--radius-sm);
-  background: #fff; color: var(--c-ink);
+  background: var(--c-surface); color: var(--c-ink);
   font: 700 clamp(1rem, 6vw, 1.8rem) / 1 var(--font);
   cursor: pointer; transition: transform .12s var(--ease), background-color .2s var(--ease);
 }
-.pz-tile:hover { background: #f4f4f5; }
+.pz-tile:hover { background: var(--c-surface-muted); }
 .pz-tile:active { transform: scale(.96); }
 .pz-tile.is-correct { background: var(--c-primary-soft); color: var(--c-primary-dark); }
 .pz-tile.is-empty { background: transparent; cursor: default; }
