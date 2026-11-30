@@ -26,7 +26,7 @@
         <span>自己ベスト <strong data-pz-best>-</strong></span>
       </div>
 
-      <div class="pz-board" data-pz-board role="grid" aria-label="パズル盤面"></div>
+      <div class="pz-board" data-pz-board role="grid" aria-label="パズル盤面。矢印キーで空きマスの隣のタイルを動かします"></div>
       <div class="pz-message" data-pz-message hidden>
         <p data-pz-message-text></p>
         <div class="mg-over__buttons">
@@ -50,7 +50,10 @@
         <dt>ルール</dt>
         <dd>数字のタイルを空いているマスに動かして、左上から 1, 2, 3 … の順に並べてください。</dd>
         <dt>操作</dt>
-        <dd>動かしたいタイルをクリック（タップ）するか、矢印キーで空きマスの隣のタイルを動かします。</dd>
+        <dd>
+          動かしたいタイルをクリック（タップ）するか、矢印キー（［↑］［↓］［←］［→］）かテンキーの［8］［2］［4］［6］で、空きマスの隣のタイルを押した向きに動かします。<br>
+          サイズを選んだあとや「シャッフル」のあとも、そのままキーで動かせます。
+        </dd>
         <dt>ランキング</dt>
         <dd>
           サイズごとに、手数の少ない順に並びます（同じ手数なら時間の短い方が上）。<br>

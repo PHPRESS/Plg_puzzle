@@ -130,22 +130,28 @@
     render();
   }
 
-  // 矢印キー：空きマスの隣のタイルを空きマスへ動かす
+  // 矢印キー（テンキーの 8 2 4 6 も）：押した向きに、空きマスの隣のタイルを空きマスへ動かす
+  const KEYS = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', 8: 'up', 2: 'down', 4: 'left', 6: 'right' };
   document.addEventListener('keydown', (e) => {
-    const tag = (e.target && e.target.tagName) || '';
-    if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+    if (e.ctrlKey || e.altKey || e.metaKey) return;
+    const t = e.target;
+    if (t && (t.tagName === 'INPUT' || t.tagName === 'SELECT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+    const dir = KEYS[e.key];
+    if (!dir || solved) return;
+    // 端で動かせないときも、ページがスクロールしないようにする
+    e.preventDefault();
     const empty = tiles.indexOf(0);
-    const map = { ArrowUp: empty + n, ArrowDown: empty - n, ArrowLeft: empty + 1, ArrowRight: empty - 1 };
-    const target = map[e.key];
-    if (target === undefined) return;
-    if (neighbors(empty).includes(target)) {
-      e.preventDefault();
-      move(target);
-    }
+    const r = Math.floor(empty / n);
+    const c = empty % n;
+    const target = { up: r < n - 1 ? empty + n : -1, down: r > 0 ? empty - n : -1, left: c < n - 1 ? empty + 1 : -1, right: c > 0 ? empty - 1 : -1 }[dir];
+    if (target >= 0) move(target);
   });
 
-  newBtn.addEventListener('click', newGame);
-  document.querySelector('[data-pz-again]').addEventListener('click', newGame);
+  /** ボタンやサイズの選択のあと、続けて矢印キーで遊べるように盤面へフォーカスを移す */
+  const startByUser = () => { newGame(); board.focus({ preventScroll: true }); };
+  board.tabIndex = 0;
+  newBtn.addEventListener('click', startByUser);
+  document.querySelector('[data-pz-again]').addEventListener('click', startByUser);
   document.querySelector('[data-pz-submit]').addEventListener('click', () => {
     if (!solved || submitted) return;
     submitted = true;
@@ -154,6 +160,6 @@
     form.elements.gametime.value = finishedTime;
     form.submit();
   });
-  sizeSel.addEventListener('change', newGame);
+  sizeSel.addEventListener('change', startByUser);
   newGame();
 })();
