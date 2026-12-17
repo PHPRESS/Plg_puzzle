@@ -37,6 +37,7 @@
 
       <form method="post" action="<?= e($g->url('/end')) ?>" data-pz-form hidden>
         <?= csrf_field() ?>
+        <?= $g->playField() ?>
         <input type="hidden" name="score" value="">
         <input type="hidden" name="stage" value="">
         <input type="hidden" name="gametime" value="">

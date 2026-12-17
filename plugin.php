@@ -10,7 +10,7 @@ declare(strict_types=1);
 
 return [
     'name'        => '15 パズル',
-    'version'     => '1.1.0',
+    'version'     => '1.1.1',
     'description' => 'ちょっとした息抜き用のスライドパズルです。サイズごとの手数ランキングつき。',
     'author'      => 'PHP_Blog',
 
